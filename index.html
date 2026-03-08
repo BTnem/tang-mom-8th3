@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tặng Mom nè</title>
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --bg-color: #fff0f3;
+            --text-color: #333;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Hiệu ứng cánh hoa rơi nền */
+        .petal {
+            position: absolute;
+            background-color: #ffb3c1;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container {
+            z-index: 10;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 77, 109, 0.2);
+            max-width: 90%;
+            width: 450px;
+            position: relative;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Khung chứa ảnh */
+        .image-box {
+            position: relative;
+            cursor: pointer;
+            margin: 20px auto;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cat-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .image-box:hover .cat-img {
+            transform: scale(1.05);
+        }
+
+        #instruction {
+            font-weight: bold;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        /* Lời chúc */
+        .message {
+            display: none;
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 1.4rem; /* Chữ to dễ nhìn */
+            font-weight: bold;
+            margin-top: 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        /* Hiệu ứng pháo hoa giấy */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes burst {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)) scale(0); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-reset {
+            margin-top: 20px;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            cursor: pointer;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="petals-container"></div>
+
+    <div class="container">
+        <h1 id="title">Tặng Mom nè</h1>
+
+        <div class="image-box" id="image-box">
+            <img src="cat_meme_rose.png" alt="Mèo tặng hoa" id="img-main" class="cat-img">
+        </div>
+        
+        <p id="instruction">BẤM VÀO CÁI HÌNH SẼ CÓ BẤT NGỜ</p>
+        
+        <div id="main-message" class="message">
+            Luôn thơm phức, đệp gái, khỏe mạnh, zui zẻ, ăn đủ, ngủ đủ nha
+        </div>
+
+        <button class="btn-reset" id="btn-reset" onclick="location.reload()">Gửi lại yêu thương</button>
+    </div>
+
+    <script>
+        // Hiệu ứng cánh hoa rơi nền
+        function createPetal() {
+            const container = document.getElementById('petals-container');
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            container.appendChild(petal);
+            setTimeout(() => petal.remove(), 5000);
+        }
+        setInterval(createPetal, 200);
+
+        // Hiệu ứng pháo hoa khi click
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.left = '50%';
+                confetti.style.top = '50%';
+                
+                const tx = (Math.random() - 0.5) * 400 + 'px';
+                const ty = (Math.random() - 0.5) * 400 + 'px';
+                const tr = Math.random() * 360 + 'deg';
+                
+                confetti.style.setProperty('--tx', tx);
+                confetti.style.setProperty('--ty', ty);
+                confetti.style.setProperty('--tr', tr);
+                
+                confetti.style.animation = `burst 1s ease-out forwards`;
+                document.getElementById('image-box').appendChild(confetti);
+                setTimeout(() => confetti.remove(), 1000);
+            }
+        }
+
+        // Xử lý sự kiện click
+        const imageBox = document.getElementById('image-box');
+        const imgMain = document.getElementById('img-main');
+        const title = document.getElementById('title');
+        const instruction = document.getElementById('instruction');
+        const message = document.getElementById('main-message');
+        const btnReset = document.getElementById('btn-reset');
+
+        imageBox.addEventListener('click', () => {
+            // Thay đổi ảnh
+            imgMain.src = "cat_meme_heart.png";
+            
+            // Thay đổi tiêu đề
+            title.innerText = "Chúc Mom đích bự 8/3";
+            title.style.fontSize = "1.8rem";
+
+            // Ẩn hướng dẫn, hiện lời chúc
+            instruction.style.display = "none";
+            message.style.display = "block";
+            btnReset.style.display = "inline-block";
+
+            // Bắn pháo hoa
+            createConfetti();
+        });
+    </script>
+</body>
+</html>
